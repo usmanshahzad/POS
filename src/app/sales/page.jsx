@@ -130,7 +130,7 @@ export default function SalesPage() {
     }
   };
 
-  const handleCheckout = async () => {
+  const handleCheckout = async (printReceipt = false) => {
     if (cart.length === 0) return toast.error('Cart is empty');
     if (paymentMethod === 'cash' && parseFloat(amountPaid || '0') < total) return toast.error('Insufficient payment amount');
     setLoading(true);
@@ -149,6 +149,7 @@ export default function SalesPage() {
         notes,
       };
       const sale = await apiFetch('/api/sales', { method: 'POST', body: JSON.stringify(saleData) });
+      if (printReceipt) printReceipt(sale);
       setLastSale(sale);
       toast.success(`Sale complete! Invoice: ${sale.invoiceNumber}`);
       clearCart();
@@ -171,7 +172,7 @@ export default function SalesPage() {
 
           <div style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 4 }}>
             <button className={`btn btn-sm ${!selectedCategory ? 'btn-primary' : 'btn-ghost'}`} onClick={() => setSelectedCategory('')}>All</button>
-            {categories.map(c => (
+            {(categories || []).map(c => (
               <button key={c._id} className={`btn btn-sm ${selectedCategory === c._id ? 'btn-primary' : 'btn-ghost'}`} onClick={() => setSelectedCategory(selectedCategory === c._id ? '' : c._id)} style={{ whiteSpace: 'nowrap' }}>{c.name}</button>
             ))}
           </div>

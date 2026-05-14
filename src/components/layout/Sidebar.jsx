@@ -4,12 +4,13 @@ import { usePathname } from 'next/navigation';
 import { useAuth } from '@/hooks/useAuth';
 import {
   FiShoppingCart, FiPackage, FiBarChart2, FiUsers, FiUserCheck,
-  FiTrendingUp, FiRefreshCw, FiTruck, FiSettings, FiLogOut, FiShoppingBag, FiLayers
+  FiTrendingUp, FiRefreshCw, FiTruck, FiSettings, FiLogOut, FiShoppingBag, FiLayers, FiList
 } from 'react-icons/fi';
 
 const navItems = [
   { href: '/dashboard', icon: FiTrendingUp, label: 'Dashboard' },
   { href: '/sales', icon: FiShoppingCart, label: 'POS / Sales' },
+  { href:'/sales/history', icon: FiList, label:'Sales History' },
   { href: '/categories', icon: FiPackage, label: 'Categories' },
   { href: '/products', icon: FiPackage, label: 'Products' },
   { href: '/inventory', icon: FiLayers, label: 'Inventory' },
